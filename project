@@ -1,0 +1,62 @@
+namespace UH1_MK2
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnHitung_Click(object sender, EventArgs e)
+        {
+            DateTime tanggalLahir = dateTimePicker1.Value;
+            DateTime hariIni = DateTime.Today;
+
+            // Hitung umur secara kasar (tahun)
+            int tahun = hariIni.Year - tanggalLahir.Year;
+            int bulan = hariIni.Month - tanggalLahir.Month;
+            int hari = hariIni.Day - tanggalLahir.Day;
+
+            // Jika hari negatif, pinjam dari bulan sebelumnya
+            if (hari < 0)
+            {
+                bulan--;
+                hari += DateTime.DaysInMonth(hariIni.Year,
+                          (hariIni.Month == 1 ? 12 : hariIni.Month - 1));
+            }
+
+            // Jika bulan negatif, kurangi 1 tahun
+            if (bulan < 0)
+            {
+                tahun--;
+                bulan += 12;
+            }
+
+
+            // Masukkan hasil ke TextBox
+            textBox2.Text = tahun.ToString();
+            textBox3.Text = bulan.ToString();
+            textBox4.Text = hari.ToString();
+
+            textBox1.Text = $"{tahun} tahun, {bulan} bulan, {hari} hari";
+            if (tahun >= 17)
+            {
+                textBox5.Text = "Umur Anda sudah cukup. Anda bisa membuat KTP.";
+            }
+            else
+            {
+                textBox5.Text = $"Umur Anda masih {tahun} tahun. Belum bisa membuat KTP.";
+            }
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}
